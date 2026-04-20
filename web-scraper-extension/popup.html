@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebScraper → Markdown</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="13" stroke="#00d4ff" stroke-width="1.5"/>
+          <circle cx="14" cy="14" r="3" fill="#00d4ff"/>
+          <line x1="14" y1="1" x2="14" y2="5" stroke="#00d4ff" stroke-width="1.5"/>
+          <line x1="14" y1="23" x2="14" y2="27" stroke="#00d4ff" stroke-width="1.5"/>
+          <line x1="1" y1="14" x2="5" y2="14" stroke="#00d4ff" stroke-width="1.5"/>
+          <line x1="23" y1="14" x2="27" y2="14" stroke="#00d4ff" stroke-width="1.5"/>
+          <line x1="14" y1="1" x2="5" y2="5" stroke="#00d4ff" stroke-width="1" opacity="0.5"/>
+          <line x1="14" y1="1" x2="23" y2="5" stroke="#00d4ff" stroke-width="1" opacity="0.5"/>
+          <line x1="14" y1="27" x2="5" y2="23" stroke="#00d4ff" stroke-width="1" opacity="0.5"/>
+          <line x1="14" y1="27" x2="23" y2="23" stroke="#00d4ff" stroke-width="1" opacity="0.5"/>
+          <line x1="5" y1="5" x2="14" y2="14" stroke="#00d4ff" stroke-width="1" opacity="0.4"/>
+          <line x1="23" y1="5" x2="14" y2="14" stroke="#00d4ff" stroke-width="1" opacity="0.4"/>
+          <line x1="5" y1="23" x2="14" y2="14" stroke="#00d4ff" stroke-width="1" opacity="0.4"/>
+          <line x1="23" y1="23" x2="14" y2="14" stroke="#00d4ff" stroke-width="1" opacity="0.4"/>
+          <circle cx="14" cy="1" r="1.5" fill="#00d4ff"/>
+          <circle cx="14" cy="27" r="1.5" fill="#00d4ff"/>
+          <circle cx="1" cy="14" r="1.5" fill="#00d4ff"/>
+          <circle cx="27" cy="14" r="1.5" fill="#00d4ff"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1>WebScraper</h1>
+        <span class="subtitle">→ Markdown</span>
+      </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar" id="statusBar">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusText">Ready to scrape</span>
+    </div>
+
+    <!-- Page Info -->
+    <div class="page-info" id="pageInfo" style="display:none;">
+      <div class="info-row">
+        <span class="info-label">Pages scraped:</span>
+        <span class="info-value" id="pageCount">0</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Current page:</span>
+        <span class="info-value" id="currentPageTitle">—</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <!-- Single Page Section -->
+    <div class="section">
+      <div class="section-label">SINGLE PAGE</div>
+      <button class="btn btn-primary" id="btnScrapePage">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10,9 9,9 8,9"/></svg>
+        Scrape This Page
+      </button>
+    </div>
+
+    <!-- Multi-Page Section -->
+    <div class="section">
+      <div class="section-label">MULTI-PAGE (PAGINATION)</div>
+      
+      <!-- Next Page Selector -->
+      <div class="selector-box" id="selectorBox">
+        <div class="selector-info">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg>
+          <span id="selectorLabel">No &quot;Next Page&quot; button selected</span>
+        </div>
+        <button class="btn-small" id="btnSelectNextPage">Select</button>
+      </div>
+
+      <!-- Settings -->
+      <div class="settings-row">
+        <label class="setting-label">
+          Max pages
+          <input type="number" id="maxPages" value="50" min="1" max="500" class="setting-input" />
+        </label>
+        <label class="setting-label">
+          Delay (ms)
+          <input type="number" id="pageDelay" value="1500" min="500" max="10000" class="setting-input" />
+        </label>
+      </div>
+
+      <!-- Scroll Option -->
+      <label class="checkbox-label">
+        <input type="checkbox" id="enableScroll" />
+        <span class="checkmark"></span>
+        Scroll to bottom before scraping each page
+      </label>
+
+      <!-- Action Buttons -->
+      <div class="btn-row">
+        <button class="btn btn-success" id="btnStartMulti" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21"/></svg>
+          Start Scraping
+        </button>
+        <button class="btn btn-danger" id="btnStop" style="display:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12"/></svg>
+          Stop &amp; Save
+        </button>
+      </div>
+    </div>
+
+    <!-- Log -->
+    <div class="log-section">
+      <div class="section-label">LOG</div>
+      <div class="log-box" id="logBox">
+        <div class="log-entry log-info">Extension loaded. Open a webpage and start scraping.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* content.css — injected into the active page (minimal, non-intrusive) */
+
+#__scraper_overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483646 !important;
+  background: rgba(0, 0, 0, 0.12) !important;
+  pointer-events: none !important;
+}
+
+#__scraper_tooltip {
+  position: fixed !important;
+  top: 12px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  background: #0d0d1a !important;
+  color: #00d4ff !important;
+  border: 1.5px solid rgba(0,212,255,0.4) !important;
+  border-radius: 8px !important;
+  padding: 8px 20px !important;
+  font-family: 'Inter', 'Segoe UI', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  z-index: 2147483647 !important;
+  pointer-events: none !important;
+  white-space: nowrap !important;
+  box-shadow: 0 4px 24px rgba(0,212,255,0.25), 0 0 0 1px rgba(0,212,255,0.1) !important;
+  letter-spacing: 0.2px !important;
+}
